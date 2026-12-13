@@ -4,7 +4,7 @@
 
 ## Scope
 
-<!-- Assignment or issue. What is deliberately not included. -->
+<!-- Related issue. What is deliberately not included. -->
 
 ## Verification
 

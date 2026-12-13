@@ -64,9 +64,9 @@ class VerifyRepositoryTests(RepositoryTestCase):
         self.assertEqual(verifier.verify(self.root), [])
 
     def test_missing_required_file_is_reported(self) -> None:
-        (self.root / "AGENTS.md").unlink()
+        (self.root / "CONTRIBUTING.md").unlink()
 
-        self.assert_reported("AGENTS.md: required file is missing")
+        self.assert_reported("CONTRIBUTING.md: required file is missing")
 
     def test_source_convention_violations_are_reported(self) -> None:
         cases = {
@@ -107,6 +107,36 @@ class VerifyRepositoryTests(RepositoryTestCase):
         write(self.root, ".ipynb_checkpoints/sheet-checkpoint.ipynb")
 
         self.assert_reported("notebooks and checkpoints")
+
+    def test_private_files_are_reported(self) -> None:
+        names = (
+            "AGENTS.md",
+            "CLAUDE.md",
+            "docs/CLAUDE.local.md",
+            "docs/delivery/report.md",
+            "python-mastery-private/notes.md",
+        )
+        for name in names:
+            with self.subTest(name=name):
+                write(self.root, name)
+
+                self.assert_reported(f"{name}: private file must not be committed")
+
+    def test_ignored_local_instructions_are_accepted(self) -> None:
+        write(self.root, ".gitignore", "AGENTS.md\nCLAUDE.md\n")
+        write(self.root, "AGENTS.md", "Local only.\n")
+        write(self.root, "CLAUDE.md", "Local only.\n")
+
+        self.assertEqual(verifier.verify(self.root), [])
+
+    def test_tracked_private_file_is_reported_despite_ignore_rule(self) -> None:
+        write(self.root, "AGENTS.md")
+        subprocess.run(
+            ["git", "add", "AGENTS.md"], cwd=self.root, check=True, timeout=60
+        )
+        write(self.root, ".gitignore", "AGENTS.md\n")
+
+        self.assert_reported("AGENTS.md: private file must not be committed")
 
     def test_broken_markdown_link_is_reported(self) -> None:
         write(self.root, "README.md", "[gone](docs/missing.md)\n")

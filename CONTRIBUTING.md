@@ -1,14 +1,22 @@
 # Contributing
 
-Contributions that keep the repository clear and useful to learners are welcome.
+Contributions that keep the repository clear and useful to learners are welcome, for
+example:
+
+- reporting an incorrect implementation or an inaccurate statement about Python;
+- suggesting a relevant edge case;
+- improving documentation or an algorithm explanation;
+- proposing an alternative approach that teaches something.
 
 ## Before you start
 
-- Read the [working agreement](AGENTS.md), [coding standards](docs/coding-standards.md)
-  and [exercise standard](docs/exercise-standard.md).
-- For a new sheet or topic, open an issue first. Content is added as the owner
-  supplies and authorizes it.
-- The project license is [pending](README.md#license). Ask about contribution terms
+- Read the [coding standards](docs/coding-standards.md),
+  [exercise standard](docs/exercise-standard.md) and
+  [testing guide](docs/testing-guide.md).
+- Use Python 3.12 and its standard library only, with `unittest` for tests.
+- For a new sheet or topic, open an issue first. Task sheets follow source material
+  that the maintainer supplies.
+- The project license is [pending](README.md#attribution-ai-assistance-and-license). Ask about contribution terms
   in an issue before investing significant work.
 
 ## Workflow

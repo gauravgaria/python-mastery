@@ -2,14 +2,17 @@
 
 ## Current content
 
-The repository currently contains no third-party course material and no third-party
-code. CI refers to the GitHub-maintained `actions/checkout` and
+Sheet 01 (`sheet_01_control_flow_and_strings`) is based on exercises from CampusX
+Python learning material, Session 3. Its problem summaries, code, tests and notes
+were written for this repository. It reuses some short example inputs and outputs
+from the exercises. No notebook, instructor image or course explanation is included,
+and there is no third-party code. CI refers to the GitHub-maintained `actions/checkout` and
 `actions/setup-python` actions, which are used under their own licenses and not
 redistributed here.
 
 ## Course-derived exercises
 
-Future task sheets will be based on course exercises supplied to the owner.
+Task sheets are based on course exercises supplied to the owner.
 
 - Original notebooks, instructor images and course text are not published without
   permission.
