@@ -1,0 +1,21 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Notebooks are not published here (see THIRD_PARTY_NOTICES.md)
+*.ipynb
+.ipynb_checkpoints/
+
+# Local environments, secrets and private notes
+.venv/
+venv/
+.env
+.env.*
+*.local.md
+
+# Editors and operating systems
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
