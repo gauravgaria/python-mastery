@@ -19,15 +19,16 @@ that domain has tests.
 1. Python is 3.12 or newer. The supported version is 3.12, which CI uses.
 2. Repository structure: required files, package markers, sheet and problem names,
    paired task and solution modules with matching signatures, `main()` and its guard,
-   and no imports between tasks, solutions and tests that would mix them up.
+   no imports between tasks, solutions and tests that would mix them up, and no
+   private working files such as agent instructions or internal reports.
 3. Syntax, the [checked conventions](coding-standards.md), relative Markdown links,
    and no committed bytecode, notebooks or checkpoints.
 4. `unittest` discovery and execution. Any failure gives a nonzero exit status.
 
 It reads source files and never rewrites them. Git-ignored files are not inspected.
 
-**No exercise tests exist yet.** The current tests cover only the repository tooling,
-so a passing run says nothing about the correctness of any exercise.
+A passing run shows that the reference solutions meet their tested contracts. It
+says nothing about your own task implementations; use practice mode for those.
 
 ## Writing exercise tests
 

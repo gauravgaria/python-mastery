@@ -18,10 +18,11 @@ TEXT_SUFFIXES = {".py", ".md", ".sh", ".yml", ".yaml", ".json"}
 TEXT_NAMES = {".editorconfig", ".gitattributes", ".gitignore", "LICENSE"}
 SHEET_DOCUMENTS = ("README.md", "NOTES.md", "INTERVIEW.md")
 SHEET_PACKAGES = ("tasks", "solutions", "tests")
+# Local working records that must never be published.
+PRIVATE_NAMES = {"AGENTS.md", "CLAUDE.md", "CLAUDE.local.md"}
+PRIVATE_PREFIXES = ("docs/delivery/", "python-mastery-private/")
 
 REQUIRED_FILES = (
-    "AGENTS.md",
-    "CLAUDE.md",
     "CONTRIBUTING.md",
     "README.md",
     "THIRD_PARTY_NOTICES.md",
@@ -68,6 +69,16 @@ def check_artifacts(files: list[str]) -> list[str]:
         elif ".ipynb_checkpoints" in parts or name.endswith(".ipynb"):
             errors.append(f"{name}: notebooks and checkpoints must not be committed")
     return errors
+
+
+def check_private_files(files: list[str]) -> list[str]:
+    """Reject agent instructions and internal records that could be published."""
+    return [
+        f"{name}: private file must not be committed"
+        for name in files
+        if PurePosixPath(name).name in PRIVATE_NAMES
+        or name.startswith(PRIVATE_PREFIXES)
+    ]
 
 
 def check_text(name: str, data: bytes) -> list[str]:
@@ -259,6 +270,7 @@ def verify(root: Path) -> list[str]:
         if name not in files
     ]
     errors += check_artifacts(files)
+    errors += check_private_files(files)
     errors += check_package_markers(files)
 
     trees: dict[str, ast.Module] = {}

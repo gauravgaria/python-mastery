@@ -15,7 +15,8 @@ may replace `python3`, and `check.sh` needs Git Bash or WSL.
 2. **Extensions:** accept the recommendations (Python, Pylance, Python Debugger).
 3. **Interpreter:** press `Ctrl+Shift+P` (`Cmd+Shift+P` on macOS), run
    *Python: Select Interpreter* and pick Python 3.12.
-4. **Exercise:** open a file under a sheet's `tasks/` folder. None are published yet.
+4. **Exercise:** open a file under a sheet's `tasks/` folder, for example
+   `python_fundamentals/sheet_01_control_flow_and_strings/tasks/`.
 5. **Run:** use the run button above the editor, or `python3 path/to/file.py` in the
    integrated terminal.
 

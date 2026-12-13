@@ -14,9 +14,9 @@ python_fundamentals/sheet_NN_descriptive_topic/
 ```
 
 Sheet numbers are this repository's own sequence and are never reused. They need not
-match course session numbers. The first supplied source, `session_3_task.ipynb`, is
-approved as `sheet_01_control_flow_and_strings`. The sheet records the original
-session identifier. Contents of later sheets are unknown until supplied.
+match course session numbers. For example, `session_3_task.ipynb` is published as
+`sheet_01_control_flow_and_strings`. Each sheet records its original session
+identifier. Contents of later sheets are unknown until their sources are available.
 
 ## Task module
 
@@ -67,7 +67,7 @@ module must not prompt or print. A solution never depends on a task module.
 
 ## Educational approach
 
-- Every question in an authorized sheet gets a complete solution.
+- Every question in a published sheet gets a complete solution.
 - Preserve the learning objective: iterate in a loop exercise, recurse in a recursion
   exercise, implement the requested sort, and respect forbidden built-ins.
 - A built-in shortcut is never the only solution. Label extra versions as
@@ -89,7 +89,7 @@ assumption as a stated requirement.
 
 ## DSA problems
 
-When authorized, include as applicable: problem understanding, contracts, intuition,
+For a DSA problem, include as applicable: problem understanding, contracts, intuition,
 brute-force and optimized solutions, a dry run, time and auxiliary space complexity,
 edge cases, a correctness argument and data structure alternatives. State whether a
 bound is average, worst-case or amortized. Count returned output separately from
